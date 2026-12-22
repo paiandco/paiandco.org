@@ -466,57 +466,6 @@ a:hover .arrow-up-right {
 </footer>
 
 
-<!-- FAMILY MEMBER MODAL -->
-
-<div
-  id="memberModal"
-  class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-5"
-  onclick="backdropClose(event)"
-  role="dialog"
-  aria-modal="true"
-  aria-labelledby="modalName"
->
-
-  <div class="modal glass bg-[#1a1027] rounded-3xl p-7 md:p-10 w-full max-w-lg relative">
-
-    <button
-      onclick="closeModal()"
-      aria-label="Close modal"
-      class="absolute right-6 top-5 text-gray-400 hover:text-white text-2xl"
-    >
-      &times;
-    </button>
-
-    <p class="text-xs uppercase tracking-[.25em] text-purple-400 mb-5">
-      The family behind Pai & Co
-    </p>
-
-    <h3 id="modalName" class="text-3xl md:text-4xl font-bold">
-      Member name
-    </h3>
-
-    <p id="modalBio" class="text-gray-400 leading-7 mt-6"></p>
-
-    <a
-      id="modalWebsite"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="inline-block mt-6 text-purple-300 hover:text-white text-sm"
-      style="display:none"
-    ></a>
-
-    <button
-      onclick="closeModal()"
-      class="w-full mt-8 py-4 rounded-xl border border-white/10 text-gray-300 hover:text-white text-sm"
-    >
-      Close
-    </button>
-
-  </div>
-
-</div>
-
-
 <script>
 
 // Add family members here.
@@ -542,90 +491,36 @@ const defaultMembers = [
 
 const members = defaultMembers;
 
-let activeMember = null;
-
 const membersContainer = document.getElementById("members");
 
 function renderMembers() {
 
   membersContainer.innerHTML = "";
 
-  members.forEach((member, index) => {
+  members.forEach(member => {
 
-    const card = document.createElement("button");
+    const slug = member.name
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
 
-    card.type = "button";
+    const card = document.createElement("a");
+
+    card.href = "people/" + slug + ".html";
     card.className =
-      "member glass rounded-2xl px-5 py-4 text-center w-full cursor-pointer";
+      "member glass rounded-2xl px-5 py-4 text-center w-full cursor-pointer block";
 
     const name = document.createElement("h4");
     name.className = "text-xl font-bold";
     name.textContent = member.name;
 
     card.append(name);
-    card.addEventListener("click", () => openModal(index));
 
     membersContainer.appendChild(card);
 
   });
 
 }
-
-function openModal(index) {
-
-  activeMember = index;
-
-  const member = members[index];
-
-  document.getElementById("modalName").textContent = member.name;
-  document.getElementById("modalBio").textContent = member.bio;
-
-  const website = document.getElementById("modalWebsite");
-
-  if (member.website) {
-    website.href = member.website;
-    website.textContent =
-      "🌐 " + member.website.replace(/^https?:\/\//, "").replace(/\/$/, "");
-    website.style.display = "inline-block";
-  } else {
-    website.style.display = "none";
-  }
-
-  const modal = document.getElementById("memberModal");
-
-  modal.classList.remove("hidden");
-  modal.classList.add("flex");
-
-  document.body.style.overflow = "hidden";
-
-}
-
-function closeModal() {
-
-  const modal = document.getElementById("memberModal");
-
-  modal.classList.add("hidden");
-  modal.classList.remove("flex");
-
-  document.body.style.overflow = "";
-
-  activeMember = null;
-
-}
-
-function backdropClose(event) {
-
-  if (event.target.id === "memberModal") {
-    closeModal();
-  }
-
-}
-
-// Close modal with Escape key
-
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") closeModal();
-});
 
 document.getElementById("year").textContent =
   new Date().getFullYear();

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10091d">
+
+<title>Navya Pai — Pai & Co</title>
+
+<link rel="icon" type="image/png" href="../images/logo.png">
+<link rel="apple-touch-icon" href="../images/logo.png">
+
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+  font-family: 'DM Sans', sans-serif;
+  box-sizing: border-box;
+}
+
+html {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(130,65,200,.2), transparent 55%),
+    #10091d;
+  color: #fff;
+}
+
+.glass {
+  background: rgba(255,255,255,.035);
+  border: 1px solid rgba(255,255,255,.09);
+}
+
+.modal {
+  animation: modalIn .2s ease-out;
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal {
+    animation: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<a
+  href="../index.html#people"
+  aria-label="Close and return to People"
+  class="fixed inset-0 z-0"
+></a>
+
+<main class="pointer-events-none relative z-10 min-h-screen flex items-center justify-center p-5">
+
+  <div
+    class="modal glass pointer-events-auto bg-[#1a1027] rounded-3xl p-7 md:p-10 w-full max-w-lg relative"
+    role="dialog"
+    aria-labelledby="memberName"
+  >
+
+    <a
+      href="../index.html#people"
+      aria-label="Close"
+      class="absolute right-6 top-5 text-gray-400 hover:text-white text-2xl"
+    >
+      &times;
+    </a>
+
+    <p class="text-xs uppercase tracking-[.25em] text-purple-400 mb-5">
+      The family behind Pai & Co
+    </p>
+
+    <h1 id="memberName" class="text-3xl md:text-4xl font-bold">
+      Navya Pai
+    </h1>
+
+    <p class="text-gray-400 leading-7 mt-6">
+      Add something about Navya here.
+    </p>
+
+    <a
+      href="../index.html#people"
+      class="block text-center w-full mt-8 py-4 rounded-xl border border-white/10 text-gray-300 hover:text-white text-sm"
+    >
+      Close
+    </a>
+
+  </div>
+
+</main>
+
+<script>
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    window.location.href = "../index.html#people";
+  }
+});
+</script>
+
+</body>
+</html>
