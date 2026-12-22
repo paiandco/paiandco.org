@@ -38,8 +38,11 @@ body {
 }
 
 .glass {
-  background: rgba(255,255,255,.035);
-  border: 1px solid rgba(255,255,255,.09);
+  background: linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.04));
+  border: 1px solid rgba(255,255,255,.18);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  box-shadow: 0 8px 32px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.18);
 }
 
 .modal {
@@ -76,7 +79,7 @@ body {
 <main class="pointer-events-none relative z-10 min-h-screen flex items-center justify-center p-5">
 
   <div
-    class="modal glass pointer-events-auto bg-[#1a1027] rounded-3xl p-7 md:p-10 w-full max-w-lg relative"
+    class="modal glass pointer-events-auto rounded-3xl p-7 md:p-10 w-full max-w-lg relative"
     role="dialog"
     aria-labelledby="memberName"
   >
