@@ -9,7 +9,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
 
 <style>
 * {
@@ -91,6 +91,37 @@ input:focus, textarea:focus {
   color: #c49aff;
 }
 
+.hero-cta {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  letter-spacing: .12em;
+}
+
+@keyframes nudge-down {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
+}
+
+.nudge-down {
+  display: inline-block;
+  animation: nudge-down 1.6s ease-in-out infinite;
+}
+
+.arrow-up-right {
+  display: inline-block;
+  transition: transform .2s ease;
+}
+
+a:hover .arrow-up-right {
+  transform: translate(2px, -2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nudge-down {
+    animation: none;
+  }
+}
+
 </style>
 </head>
 
@@ -116,9 +147,21 @@ input:focus, textarea:focus {
 
   <a
     href="#family"
-    class="mt-12 text-sm text-purple-300 hover:text-white transition"
+    class="hero-cta mt-12 inline-flex items-center gap-1.5 text-sm text-purple-300 hover:text-white transition"
   >
-    GET TO KNOW US ↓
+    GET TO KNOW US
+    <svg
+      class="nudge-down h-4 w-4"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M8 3v10M4 9l4 4 4-4" />
+    </svg>
   </a>
 
 </header>
@@ -239,9 +282,21 @@ input:focus, textarea:focus {
         href="https://github.com/paiandco/auri"
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-block mt-8 text-purple-300 text-sm hover:text-white"
+        class="inline-flex items-center gap-1.5 mt-8 text-purple-300 text-sm hover:text-white"
       >
-        View on GitHub ↗
+        View on GitHub
+        <svg
+          class="arrow-up-right h-3.5 w-3.5"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M6 5h5v5M11 5 5 11" />
+        </svg>
       </a>
 
     </div>
@@ -268,9 +323,21 @@ input:focus, textarea:focus {
     href="https://github.com/paiandco"
     target="_blank"
     rel="noopener noreferrer"
-    class="inline-block mt-9 px-7 py-4 bg-purple-600 hover:bg-purple-500 rounded-full text-sm font-semibold transition"
+    class="inline-flex items-center gap-2 mt-9 px-7 py-4 bg-purple-600 hover:bg-purple-500 rounded-full text-sm font-semibold transition"
   >
-    Find us on GitHub ↗
+    Find us on GitHub
+    <svg
+      class="arrow-up-right h-4 w-4"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M6 5h5v5M11 5 5 11" />
+    </svg>
   </a>
 
 </section>
