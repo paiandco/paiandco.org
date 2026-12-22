@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10091d">
+
+<title>Pai & Co — Building Small, Useful Things</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+  font-family: 'DM Sans', sans-serif;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #10091d;
+  color: #fff;
+}
+
+.hero {
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(130,65,200,.2), transparent 55%),
+    #10091d;
+}
+
+.brand-title {
+  font-size: clamp(4rem, 13vw, 11rem);
+  font-weight: 900;
+  letter-spacing: -.09em;
+  padding-right: .09em;
+  line-height: .95;
+  background: linear-gradient(120deg,#fff,#c7a1fa 65%,#9252db);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.logo {
+  border-radius: 50%;
+}
+
+.glass {
+  background: rgba(255,255,255,.035);
+  border: 1px solid rgba(255,255,255,.09);
+  transition: .25s;
+}
+
+.member:hover {
+  border-color: #a56bdf;
+  background: rgba(139,76,201,.12);
+  transform: translateY(-4px);
+}
+
+.modal-backdrop {
+  background: rgba(0,0,0,.8);
+  backdrop-filter: blur(10px);
+}
+
+.modal {
+  animation: modalIn .2s ease-out;
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+input, textarea {
+  outline: none;
+}
+
+input:focus, textarea:focus {
+  border-color: #a855f7 !important;
+}
+
+.purple {
+  color: #c49aff;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER / HERO -->
+
+<header class="hero min-h-[85vh] flex flex-col items-center justify-center text-center px-6 py-24">
+
+  <img
+    src="images/logo.png"
+    alt="Pai & Co logo"
+    class="logo w-20 h-20 md:w-28 md:h-28 object-contain mb-8"
+  >
+
+  <h1 class="brand-title">
+    Pai & Co
+  </h1>
+
+  <p class="text-xl md:text-3xl text-purple-200 mt-7 font-medium tracking-tight">
+    building small, useful things.
+  </p>
+
+  <a
+    href="#family"
+    class="mt-12 text-sm text-purple-300 hover:text-white transition"
+  >
+    GET TO KNOW US ↓
+  </a>
+
+</header>
+
+
+<!-- FAMILY INTRODUCTION -->
+
+<main>
+
+<section id="family" class="max-w-5xl mx-auto px-6 py-24 md:py-32">
+
+  <div class="max-w-2xl">
+
+    <p class="text-xs tracking-[.25em] uppercase text-purple-400 mb-7">
+      A little about us
+    </p>
+
+    <h2 class="text-4xl md:text-6xl font-bold leading-tight tracking-tight">
+      A family that started
+      <span class="purple">coding together.</span>
+    </h2>
+
+    <p class="text-gray-400 text-base md:text-lg leading-8 mt-8">
+      Pai & Co started with a simple idea: what if we built
+      things together?
+
+      <br><br>
+
+      What began as a shared curiosity for coding and
+      technology grew into a family of creators,
+      thinkers and builders.
+
+      <br><br>
+
+      We explore ideas, experiment with technology,
+      make mistakes, learn new things and turn
+      little ideas into real projects.
+
+      <br><br>
+
+      This is our little corner of the internet.
+      Welcome to Pai & Co.
+    </p>
+
+  </div>
+
+
+  <!-- FAMILY MEMBERS -->
+
+  <div class="mt-24">
+
+    <div class="flex justify-between items-end mb-9">
+
+      <div>
+        <p class="text-xs text-purple-400 tracking-[.25em] uppercase mb-3">
+          The people behind it
+        </p>
+
+        <h3 class="text-3xl md:text-4xl font-bold">
+          Meet the family.
+        </h3>
+      </div>
+
+    </div>
+
+
+    <div id="members"
+         class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+
+    </div>
+
+    <p class="text-center text-gray-500 text-sm mt-8">
+      And everybody in our family..
+    </p>
+
+  </div>
+
+</section>
+
+
+<!-- PROJECTS -->
+
+<section id="projects"
+         class="border-y border-white/10 bg-white/[.02]">
+
+  <div class="max-w-5xl mx-auto px-6 py-24">
+
+    <p class="text-xs tracking-[.25em] uppercase text-purple-400 mb-5">
+      Our loved AI agent
+    </p>
+
+    <h2 class="text-4xl md:text-6xl font-bold">
+      Auri is the<br>
+      <span class="purple">AI agent we made and love.</span>
+    </h2>
+
+    <div class="glass rounded-2xl p-7 md:p-9 mt-12">
+
+      <div class="flex justify-between items-center">
+
+        <span class="text-xs text-purple-300 tracking-widest uppercase">
+          Project 01
+        </span>
+
+        <span class="text-xs text-gray-500">
+          AI AGENT
+        </span>
+
+      </div>
+
+      <h3 class="text-4xl font-bold mt-7">Auri</h3>
+
+      <p class="text-gray-400 leading-7 mt-4 max-w-lg">
+        Our AI agent, built for simple text-based interaction.
+      </p>
+
+      <a
+        href="https://github.com/paiandco/auri"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-block mt-8 text-purple-300 text-sm hover:text-white"
+      >
+        View on GitHub ↗
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- CLOSING -->
+
+<section class="max-w-5xl mx-auto px-6 py-32 text-center">
+
+  <img src="images/logo.png"
+       alt="Pai & Co"
+       class="logo w-16 h-16 object-contain mx-auto mb-8">
+
+  <h2 class="text-4xl md:text-6xl font-bold">
+    There's more
+    <span class="purple">to build.</span>
+  </h2>
+
+  <a
+    href="https://github.com/paiandco"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="inline-block mt-9 px-7 py-4 bg-purple-600 hover:bg-purple-500 rounded-full text-sm font-semibold transition"
+  >
+    Find us on GitHub ↗
+  </a>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="border-t border-white/10 py-8 px-6">
+
+  <div class="max-w-5xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-5">
+
+    <div class="flex items-center gap-3">
+
+      <img src="images/logo.png"
+           alt=""
+           class="logo w-8 h-8 object-contain">
+
+      <span class="font-bold">Pai & Co</span>
+
+    </div>
+
+    <p class="text-xs text-gray-500">
+      Building small, useful things. Together.
+    </p>
+
+    <p class="text-xs text-gray-600">
+      © <span id="year"></span> Pai & Co
+    </p>
+
+  </div>
+
+</footer>
+
+
+<!-- FAMILY MEMBER MODAL -->
+
+<div
+  id="memberModal"
+  class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-5"
+  onclick="backdropClose(event)"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="modalName"
+>
+
+  <div class="modal glass bg-[#1a1027] rounded-3xl p-7 md:p-10 w-full max-w-lg relative">
+
+    <button
+      onclick="closeModal()"
+      aria-label="Close modal"
+      class="absolute right-6 top-5 text-gray-400 hover:text-white text-2xl"
+    >
+      &times;
+    </button>
+
+    <p class="text-xs uppercase tracking-[.25em] text-purple-400 mb-5">
+      The family behind Pai & Co
+    </p>
+
+    <h3 id="modalName" class="text-3xl md:text-4xl font-bold">
+      Member name
+    </h3>
+
+    <p id="modalBio" class="text-gray-400 leading-7 mt-6"></p>
+
+    <a
+      id="modalWebsite"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-block mt-6 text-purple-300 hover:text-white text-sm"
+      style="display:none"
+    ></a>
+
+    <button
+      onclick="closeModal()"
+      class="w-full mt-8 py-4 rounded-xl border border-white/10 text-gray-300 hover:text-white text-sm"
+    >
+      Close
+    </button>
+
+  </div>
+
+</div>
+
+
+<script>
+
+// Add family members here.
+// Change the names and add as many members as you like.
+
+const defaultMembers = [
+  {
+    name: "Ayush Pai",
+    bio: "Add something about Ayush here.",
+    website: ""
+  },
+  {
+    name: "Gautam Pai",
+    bio: "Add something about Gautam here.",
+    website: ""
+  },
+  {
+    name: "Navya Pai",
+    bio: "Add something about Navya here.",
+    website: ""
+  }
+];
+
+const members = defaultMembers;
+
+let activeMember = null;
+
+const membersContainer = document.getElementById("members");
+
+function renderMembers() {
+
+  membersContainer.innerHTML = "";
+
+  members.forEach((member, index) => {
+
+    const card = document.createElement("button");
+
+    card.type = "button";
+    card.className =
+      "member glass rounded-2xl px-5 py-4 text-center w-full cursor-pointer";
+
+    const name = document.createElement("h4");
+    name.className = "text-xl font-bold";
+    name.textContent = member.name;
+
+    card.append(name);
+    card.addEventListener("click", () => openModal(index));
+
+    membersContainer.appendChild(card);
+
+  });
+
+}
+
+function openModal(index) {
+
+  activeMember = index;
+
+  const member = members[index];
+
+  document.getElementById("modalName").textContent = member.name;
+  document.getElementById("modalBio").textContent = member.bio;
+
+  const website = document.getElementById("modalWebsite");
+
+  if (member.website) {
+    website.href = member.website;
+    website.textContent =
+      "🌐 " + member.website.replace(/^https?:\/\//, "").replace(/\/$/, "");
+    website.style.display = "inline-block";
+  } else {
+    website.style.display = "none";
+  }
+
+  const modal = document.getElementById("memberModal");
+
+  modal.classList.remove("hidden");
+  modal.classList.add("flex");
+
+  document.body.style.overflow = "hidden";
+
+}
+
+function closeModal() {
+
+  const modal = document.getElementById("memberModal");
+
+  modal.classList.add("hidden");
+  modal.classList.remove("flex");
+
+  document.body.style.overflow = "";
+
+  activeMember = null;
+
+}
+
+function backdropClose(event) {
+
+  if (event.target.id === "memberModal") {
+    closeModal();
+  }
+
+}
+
+// Close modal with Escape key
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeModal();
+});
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+renderMembers();
+
+</script>
+
+</body>
+</html>
+
