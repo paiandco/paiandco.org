@@ -94,6 +94,110 @@ body {
   }
 }
 
+@keyframes drop-in-sm {
+  from {
+    transform: translateY(-2rem);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes in-bottom {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-in-left {
+  from {
+    transform: translateX(-2rem);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.drop-in-sm { animation: drop-in-sm .9s cubic-bezier(.22,1,.36,1) both; }
+.in-bottom { animation: in-bottom .9s cubic-bezier(.22,1,.36,1) both; }
+.fade-in { animation: fade-in .9s cubic-bezier(.22,1,.36,1) both; }
+.slide-in-left { animation: slide-in-left .9s cubic-bezier(.22,1,.36,1) both; }
+
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  transition:
+    opacity .9s cubic-bezier(.22,1,.36,1),
+    transform .9s cubic-bezier(.22,1,.36,1),
+    filter .9s cubic-bezier(.22,1,.36,1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-ready [data-reveal="up"] {
+  transform: translateY(40px) scale(.97);
+}
+
+.reveal-ready [data-reveal="left"] {
+  transform: translateX(-48px) rotate(-1.5deg);
+}
+
+.reveal-ready [data-reveal="right"] {
+  transform: translateX(48px) rotate(1.5deg);
+}
+
+.reveal-ready [data-reveal="zoom"] {
+  transform: scale(.86);
+}
+
+.reveal-ready [data-reveal="blur"] {
+  filter: blur(12px);
+  transform: translateY(24px) scale(1.03);
+}
+
+.reveal-ready [data-reveal="tilt"] {
+  transform: perspective(900px) rotateX(14deg) translateY(36px);
+  transform-origin: top center;
+}
+
+.reveal-ready [data-reveal="pop"] {
+  transform: scale(.88) translateY(24px);
+  transition-timing-function: cubic-bezier(.34,1.56,.64,1);
+}
+
+.reveal-ready [data-reveal="heading"] {
+  transform: translateX(-28px);
+}
+
+.reveal-ready [data-reveal="heading"] > :last-child {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1.1s cubic-bezier(.22,1,.36,1);
+  transition-delay: calc(var(--reveal-delay, 0ms) + 120ms);
+}
+
+.reveal-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+.reveal-ready [data-reveal="heading"].is-visible > :last-child {
+  transform: scaleX(1);
+}
+
 input, textarea {
   outline: none;
 }
@@ -159,12 +263,35 @@ a:hover .arrow-up-right {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nudge-down {
+  .nudge-down,
+  .drop-in-sm,
+  .in-bottom,
+  .fade-in,
+  .slide-in-left {
     animation: none;
+  }
+
+  .reveal-ready [data-reveal],
+  .reveal-ready [data-reveal="heading"] > :last-child {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
   }
 }
 
 </style>
+
+<script>
+(function () {
+  if (
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+    "IntersectionObserver" in window
+  ) {
+    document.documentElement.classList.add("reveal-ready");
+  }
+})();
+</script>
 </head>
 
 <body>
@@ -235,20 +362,21 @@ a:hover .arrow-up-right {
   <img
     src="images/logo.png"
     alt="Pai & Co logo"
-    class="logo w-20 h-20 md:w-28 md:h-28 object-contain mb-8"
+    class="logo drop-in-sm w-20 h-20 md:w-28 md:h-28 object-contain mb-8"
   >
 
-  <h1 class="brand-title">
+  <h1 class="brand-title drop-in-sm" style="animation-delay: .08s">
     Pai & Co
   </h1>
 
-  <p class="text-xl md:text-3xl text-purple-200 mt-7 font-medium tracking-tight">
+  <p class="fade-in text-xl md:text-3xl text-purple-200 mt-7 font-medium tracking-tight" style="animation-delay: .18s">
     building small, useful things.
   </p>
 
   <a
     href="#about"
-    class="hero-cta mt-12 inline-flex items-center gap-1.5 text-sm text-purple-300 hover:text-white transition"
+    class="hero-cta fade-in mt-12 inline-flex items-center gap-1.5 text-sm text-purple-300 hover:text-white transition"
+    style="animation-delay: .3s"
   >
     GET TO KNOW US
     <svg
@@ -274,7 +402,7 @@ a:hover .arrow-up-right {
 
 <section id="about" class="max-w-5xl mx-auto px-6 py-24 md:py-32">
 
-  <div class="max-w-2xl">
+  <div class="max-w-2xl" data-reveal="left">
 
     <p class="text-xs tracking-[.25em] uppercase text-purple-400 mb-7">
       A little about us
@@ -314,7 +442,7 @@ a:hover .arrow-up-right {
 
   <div id="people" class="mt-24">
 
-    <div class="flex justify-between items-end mb-9">
+    <div class="flex justify-between items-end mb-9" data-reveal="up">
 
       <div>
         <p class="text-xs text-purple-400 tracking-[.25em] uppercase mb-3">
@@ -330,11 +458,13 @@ a:hover .arrow-up-right {
 
 
     <div id="members"
-         class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+         class="grid grid-cols-1 sm:grid-cols-3 gap-4"
+         data-reveal="pop"
+         style="--reveal-delay: 100ms">
 
     </div>
 
-    <p class="text-center text-gray-500 text-sm mt-8">
+    <p class="text-center text-gray-500 text-sm mt-8" data-reveal="blur" style="--reveal-delay: 180ms">
       And everybody in our family..
     </p>
 
@@ -350,16 +480,16 @@ a:hover .arrow-up-right {
 
   <div class="max-w-5xl mx-auto px-6 py-24">
 
-    <p class="text-xs tracking-[.25em] uppercase text-purple-400 mb-5">
+    <p class="text-xs tracking-[.25em] uppercase text-purple-400 mb-5" data-reveal="up">
       Our loved AI agent
     </p>
 
-    <h2 class="text-4xl md:text-6xl font-bold">
+    <h2 class="text-4xl md:text-6xl font-bold" data-reveal="up" style="--reveal-delay: 80ms">
       Auri is the<br>
       <span class="purple">AI agent we made and love.</span>
     </h2>
 
-    <div class="glass rounded-2xl p-7 md:p-9 mt-12">
+    <div class="glass rounded-2xl p-7 md:p-9 mt-12" data-reveal="tilt" style="--reveal-delay: 160ms">
 
       <div>
 
@@ -409,9 +539,10 @@ a:hover .arrow-up-right {
 
   <img src="images/logo.png"
        alt="Pai & Co"
-       class="logo w-16 h-16 object-contain mx-auto mb-8">
+       class="logo w-16 h-16 object-contain mx-auto mb-8"
+       data-reveal="zoom">
 
-  <h2 class="text-4xl md:text-6xl font-bold">
+  <h2 class="text-4xl md:text-6xl font-bold" data-reveal="up" style="--reveal-delay: 80ms">
     There's more
     <span class="purple">to build.</span>
   </h2>
@@ -421,6 +552,8 @@ a:hover .arrow-up-right {
     target="_blank"
     rel="noopener noreferrer"
     class="inline-flex items-center gap-2 mt-9 px-7 py-4 bg-purple-600 hover:bg-purple-500 rounded-full text-sm font-semibold transition"
+    data-reveal="pop"
+    style="--reveal-delay: 160ms"
   >
     Find us on GitHub
     <svg
@@ -544,7 +677,52 @@ function updateHeader() {
 window.addEventListener("scroll", updateHeader, { passive: true });
 updateHeader();
 
+function setupReveal() {
+  const revealEls = document.querySelectorAll("[data-reveal]");
+
+  if (
+    !document.documentElement.classList.contains("reveal-ready") ||
+    !("IntersectionObserver" in window)
+  ) {
+    revealEls.forEach(el => el.classList.add("is-visible"));
+    return;
+  }
+
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+
+  revealEls.forEach(el => revealObserver.observe(el));
+}
+
+// Slide the footer up from the bottom when it enters view.
+
+const siteFooter = document.querySelector("footer");
+
+if (siteFooter) {
+  if ("IntersectionObserver" in window) {
+    const footerObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          siteFooter.classList.add("in-bottom");
+          footerObserver.disconnect();
+        }
+      });
+    }, { threshold: 0.1 });
+
+    footerObserver.observe(siteFooter);
+  } else {
+    siteFooter.classList.add("in-bottom");
+  }
+}
+
 renderMembers();
+setupReveal();
 
 </script>
 
