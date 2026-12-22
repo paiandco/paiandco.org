@@ -294,6 +294,7 @@ input:focus, textarea:focus {
   font-size: .8rem;
   font-weight: 600;
   color: #d8b4fe;
+  cursor: pointer;
   pointer-events: auto;
   transition: background .2s ease, border-color .2s ease, color .2s ease;
 }
@@ -1021,7 +1022,7 @@ a:hover .arrow-up-right {
 
 <!-- WHAT ARE WE DOING NOW -->
 
-<section id="now" class="now-section border-y border-white/10 bg-white/[.02]">
+<section class="now-section border-y border-white/10 bg-white/[.02]">
 
   <div class="now-sticky">
 
@@ -1036,9 +1037,9 @@ a:hover .arrow-up-right {
         <span class="purple">until it fills the screen<br>to find out</span>
       </h2>
 
-      <a href="#closing" class="skip-laptop">
+      <button type="button" class="skip-laptop">
         Click to miss the laptop
-      </a>
+      </button>
 
     </div>
 
@@ -1110,7 +1111,7 @@ a:hover .arrow-up-right {
 
 <!-- CLOSING -->
 
-<section id="closing" class="max-w-5xl mx-auto px-6 py-32 text-center">
+<section class="closing max-w-5xl mx-auto px-6 py-32 text-center">
 
   <img src="images/logo.png"
        alt="Pai & Co"
@@ -1298,7 +1299,7 @@ if (siteFooter) {
 
 // Scroll-driven laptop animation.
 
-const nowSection = document.getElementById("now");
+const nowSection = document.querySelector(".now-section");
 const nowHeading = document.getElementById("nowHeading");
 const nowLaptop = document.getElementById("nowLaptop");
 const laptopScreen = document.getElementById("laptopScreen");
@@ -1418,17 +1419,22 @@ window.addEventListener("scroll", () => {
 window.addEventListener("resize", updateNow);
 
 document.querySelector(".skip-laptop").addEventListener("click", event => {
-  event.preventDefault();
-  const closing = document.getElementById("closing");
+  const closing = document.querySelector(".closing");
   if (closing) {
-    closing.scrollIntoView({ behavior: "instant", block: "start" });
+    closing.scrollIntoView({
+      behavior: reducedMotion ? "auto" : "smooth",
+      block: "start"
+    });
   }
 });
 
 document.getElementById("scrollUp").addEventListener("click", () => {
   const projects = document.getElementById("projects");
   if (projects) {
-    projects.scrollIntoView({ behavior: "instant", block: "start" });
+    projects.scrollIntoView({
+      behavior: reducedMotion ? "auto" : "smooth",
+      block: "start"
+    });
   }
 });
 
