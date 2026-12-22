@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10091d">
+
+<title>Page Not Found — Pai & Co</title>
+
+<link rel="icon" type="image/png" href="images/logo.png">
+<link rel="apple-touch-icon" href="images/logo.png">
+
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  font-family: 'DM Sans', sans-serif;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(130,65,200,.2), transparent 55%),
+    #10091d;
+  color: #fff;
+}
+
+.logo {
+  border-radius: 50%;
+}
+
+.brand-title {
+  font-size: clamp(4rem, 13vw, 11rem);
+  font-weight: 900;
+  letter-spacing: -.09em;
+  padding-right: .09em;
+  line-height: .95;
+  background: linear-gradient(120deg,#fff,#c7a1fa 65%,#9252db);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.purple {
+  color: #c49aff;
+}
+
+.hero-cta {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  letter-spacing: .12em;
+}
+</style>
+</head>
+
+<body>
+
+<main class="min-h-screen flex flex-col items-center justify-center text-center px-6 py-24">
+
+  <a href="/" aria-label="Pai & Co home">
+    <img
+      src="images/logo.png"
+      alt="Pai & Co logo"
+      class="logo w-20 h-20 md:w-28 md:h-28 object-contain mb-8"
+    >
+  </a>
+
+  <h1 class="brand-title">
+    404
+  </h1>
+
+  <p class="text-xl md:text-3xl text-purple-200 mt-7 font-medium tracking-tight">
+    this page is still to be built.
+  </p>
+
+  <a
+    href="/"
+    class="hero-cta mt-12 inline-flex items-center gap-2 px-7 py-4 bg-purple-600 hover:bg-purple-500 rounded-full text-sm transition"
+  >
+    BACK HOME
+  </a>
+
+</main>
+
+</body>
+</html>
