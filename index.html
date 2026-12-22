@@ -107,6 +107,31 @@ input:focus, textarea:focus {
   animation: nudge-down 1.6s ease-in-out infinite;
 }
 
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  background: rgba(16, 9, 29, .85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform .3s ease, opacity .3s ease;
+}
+
+.site-header.visible {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#about, #people, #projects {
+  scroll-margin-top: 5.5rem;
+}
+
 .arrow-up-right {
   display: inline-block;
   transition: transform .2s ease;
@@ -126,6 +151,49 @@ a:hover .arrow-up-right {
 </head>
 
 <body>
+
+<!-- STICKY HEADER (appears after hero) -->
+
+<header id="siteHeader" class="site-header">
+
+  <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+
+    <a href="#" class="flex items-center gap-3 min-w-0">
+
+      <img
+        src="images/logo.png"
+        alt="Pai & Co logo"
+        class="logo w-9 h-9 object-contain flex-none"
+      >
+
+      <span class="min-w-0">
+
+        <span class="block font-bold leading-tight">
+          Pai & Co
+        </span>
+
+        <span class="block text-[10px] text-gray-400 leading-tight truncate">
+          building small, useful things.
+        </span>
+
+      </span>
+
+    </a>
+
+    <nav class="flex items-center gap-4 sm:gap-7 text-xs sm:text-sm text-gray-300" aria-label="Primary">
+
+      <a href="#about" class="hover:text-white transition">About</a>
+
+      <a href="#people" class="hover:text-white transition">People</a>
+
+      <a href="#projects" class="hover:text-white transition">Projects</a>
+
+    </nav>
+
+  </div>
+
+</header>
+
 
 <!-- HEADER / HERO -->
 
@@ -173,7 +241,7 @@ a:hover .arrow-up-right {
 
 <section id="family" class="max-w-5xl mx-auto px-6 py-24 md:py-32">
 
-  <div class="max-w-2xl">
+  <div id="about" class="max-w-2xl">
 
     <p class="text-xs tracking-[.25em] uppercase text-purple-400 mb-7">
       A little about us
@@ -211,7 +279,7 @@ a:hover .arrow-up-right {
 
   <!-- FAMILY MEMBERS -->
 
-  <div class="mt-24">
+  <div id="people" class="mt-24">
 
     <div class="flex justify-between items-end mb-9">
 
@@ -537,6 +605,20 @@ document.addEventListener("keydown", event => {
 
 document.getElementById("year").textContent =
   new Date().getFullYear();
+
+// Show the sticky header once the hero is scrolled past.
+
+const siteHeader = document.getElementById("siteHeader");
+
+function updateHeader() {
+  siteHeader.classList.toggle(
+    "visible",
+    window.scrollY > window.innerHeight * 0.85
+  );
+}
+
+window.addEventListener("scroll", updateHeader, { passive: true });
+updateHeader();
 
 renderMembers();
 
