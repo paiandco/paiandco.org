@@ -1076,7 +1076,7 @@ a:hover .arrow-up-right {
             </div>
 
             <div class="nvim-output">
-              <div class="nvim-cmd" id="nvimCmd"><span id="cmdText">:!python3 hello.py</span><span class="terminal-cursor" id="cmdCursor"></span></div>
+              <div class="nvim-cmd" id="nvimCmd"><span id="cmdText">:!uv run hello.py</span><span class="terminal-cursor" id="cmdCursor"></span></div>
               <div class="terminal-output" id="codeOutput">Hello World</div>
             </div>
 
@@ -1314,7 +1314,7 @@ const codeOutput = document.getElementById("codeOutput");
 const nowPerson = document.getElementById("nowPerson");
 
 const codeToType = 'print("Hello World")';
-const commandToType = ":!python3 hello.py";
+const commandToType = ":!uv run hello.py";
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const clamp01 = value => Math.min(1, Math.max(0, value));
