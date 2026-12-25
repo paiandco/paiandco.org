@@ -55,6 +55,23 @@ body {
   color: transparent;
 }
 
+@keyframes scroll-progress-arrive {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(.8);
+    filter: blur(6px);
+  }
+  60% {
+    opacity: 1;
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: none;
+  }
+}
+
 .scroll-progress {
   position: fixed;
   right: 1rem;
@@ -73,6 +90,39 @@ body {
   letter-spacing: .08em;
   color: #c4a3f5;
   pointer-events: none;
+  transform-origin: right bottom;
+  animation: scroll-progress-arrive .85s cubic-bezier(.22,1,.36,1) .9s both;
+}
+
+.scroll-progress-number {
+  display: inline-flex;
+  overflow: hidden;
+  line-height: 1.25;
+  vertical-align: bottom;
+}
+
+.digit-cell {
+  display: inline-grid;
+  overflow: hidden;
+}
+
+.digit-cell > * {
+  grid-area: 1 / 1;
+  display: block;
+  white-space: nowrap;
+}
+
+.digit-new {
+  animation: progress-roll-in .28s cubic-bezier(.22,.8,.36,1) both;
+}
+
+@keyframes progress-roll-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
 }
 
 .logo {
@@ -825,6 +875,11 @@ a:hover .arrow-up-right {
     filter: none;
     transition: none;
   }
+
+  .scroll-progress,
+  .digit-new {
+    animation: none;
+  }
 }
 
 </style>
@@ -854,7 +909,7 @@ a:hover .arrow-up-right {
   </div>
 </div>
 
-<div id="scrollProgress" class="scroll-progress" aria-hidden="true">1%</div>
+<div id="scrollProgress" class="scroll-progress" aria-hidden="true"><span id="scrollProgressNumber" class="scroll-progress-number" data-value="1">1</span><span>%</span></div>
 
 <!-- STICKY HEADER (appears after hero) -->
 
@@ -1422,13 +1477,78 @@ window.addEventListener("scroll", updateHeader, { passive: true });
 updateHeader();
 
 const scrollProgress = document.getElementById("scrollProgress");
+const scrollProgressNumber = document.getElementById("scrollProgressNumber");
+const scrollProgressReduceMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+);
+let scrollProgressReady = false;
+let scrollRollToken = 0;
+let scrollRollTimer = null;
+
+function setScrollProgressValue(el, label, animate) {
+  if (el.dataset.value === label) return;
+
+  const previous = el.dataset.value || el.textContent.trim();
+  el.dataset.value = label;
+  const token = ++scrollRollToken;
+  clearTimeout(scrollRollTimer);
+
+  if (!animate) {
+    el.textContent = label;
+    return;
+  }
+
+  const oldDigits = previous.split("");
+  const newDigits = label.split("");
+  const offset = newDigits.length - oldDigits.length;
+
+  el.textContent = "";
+
+  newDigits.forEach((digit, index) => {
+    const oldDigit = index - offset >= 0 ? oldDigits[index - offset] : "";
+    const cell = document.createElement("span");
+    cell.className = "digit-cell";
+
+    if (oldDigit === digit && oldDigit !== "") {
+      cell.textContent = digit;
+    } else {
+      if (oldDigit) {
+        const oldSpan = document.createElement("span");
+        oldSpan.className = "digit-old";
+        oldSpan.textContent = oldDigit;
+        cell.append(oldSpan);
+      }
+
+      const newSpan = document.createElement("span");
+      newSpan.className = "digit-new";
+      newSpan.textContent = digit;
+      cell.append(newSpan);
+    }
+
+    el.append(cell);
+  });
+
+  scrollRollTimer = setTimeout(() => {
+    if (token !== scrollRollToken) return;
+    el.textContent = label;
+  }, 300);
+}
 
 function updateScrollProgress() {
-  if (!scrollProgress) return;
+  if (!scrollProgress || !scrollProgressNumber) return;
+
   const max = document.documentElement.scrollHeight - window.innerHeight;
   const progress = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
   const percent = Math.round(progress * 100);
-  scrollProgress.textContent = `${Math.min(100, Math.max(1, percent))}%`;
+  const label = String(Math.min(100, Math.max(1, percent)));
+
+  setScrollProgressValue(
+    scrollProgressNumber,
+    label,
+    scrollProgressReady && !scrollProgressReduceMotion.matches
+  );
+
+  scrollProgressReady = true;
 }
 
 window.addEventListener("scroll", updateScrollProgress, { passive: true });
