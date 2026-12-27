@@ -84,14 +84,19 @@ body {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   box-shadow: 0 8px 20px rgba(0, 0, 0, .25);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: .65rem;
   font-weight: 600;
   letter-spacing: .08em;
+  font-variant-numeric: tabular-nums;
   color: #c4a3f5;
   pointer-events: none;
   transform-origin: right bottom;
   animation: scroll-progress-arrive .85s cubic-bezier(.22,1,.36,1) .9s both;
+}
+
+.scroll-progress,
+.scroll-progress * {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 .scroll-progress-number {
@@ -112,16 +117,29 @@ body {
   white-space: nowrap;
 }
 
-.digit-new {
-  animation: progress-roll-in .28s cubic-bezier(.22,.8,.36,1) both;
+.digit-old {
+  animation: progress-digit-out .28s cubic-bezier(.22,.8,.36,1) both;
 }
 
-@keyframes progress-roll-in {
+.digit-new {
+  animation: progress-digit-in .28s cubic-bezier(.22,.8,.36,1) both;
+}
+
+@keyframes progress-digit-in {
   from {
     transform: translateY(100%);
   }
   to {
     transform: translateY(0);
+  }
+}
+
+@keyframes progress-digit-out {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-100%);
   }
 }
 
@@ -877,6 +895,7 @@ a:hover .arrow-up-right {
   }
 
   .scroll-progress,
+  .digit-old,
   .digit-new {
     animation: none;
   }
