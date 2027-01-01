@@ -1,0 +1,83 @@
+<% content_for :title, "#{@member.name} — Pai & Co" %>
+
+<div class="person-page">
+  <a
+    href="<%= root_path(anchor: 'people') %>"
+    aria-label="Close and return to People"
+    class="person-backdrop"
+  ></a>
+
+  <main class="person-main">
+
+    <div
+      class="modal glass person-card"
+      role="dialog"
+      aria-labelledby="memberName"
+    >
+
+      <a
+        href="<%= root_path(anchor: 'people') %>"
+        aria-label="Close"
+        class="person-close"
+      >
+        &times;
+      </a>
+
+      <p class="fade-in text-xs uppercase tracking-[.25em] text-purple-400 mb-5" style="animation-delay: .05s">
+        The family behind Pai & Co
+      </p>
+
+      <h1 id="memberName" class="drop-in-sm text-3xl md:text-4xl font-bold" style="animation-delay: .1s">
+        <%= @member.name %>
+      </h1>
+
+      <p class="fade-in text-gray-400 leading-7 mt-6" style="animation-delay: .2s">
+        <%= @member.bio.presence || "Add something about #{@member.name.split.first} here." %>
+      </p>
+
+      <% if @member.links.any? %>
+        <div class="fade-in member-links flex items-center justify-center gap-2 mt-6" style="animation-delay: .28s">
+          <% @member.links.each do |link| %>
+            <% label = link[:type].to_s.capitalize %>
+            <% label = "GitHub" if link[:type] == :github %>
+            <% label = "LinkedIn" if link[:type] == :linkedin %>
+            <% label = "YouTube" if link[:type] == :youtube %>
+            <% label = "Website" if link[:type] == :website %>
+            <% label = "Email" if link[:type] == :email %>
+            <% label = "X" if link[:type] == :x %>
+            <% href = link[:type] == :email && !link[:url].start_with?("mailto:") ? "mailto:#{link[:url]}" : link[:url] %>
+            <a
+              href="<%= href %>"
+              <%= 'target="_blank" rel="noopener noreferrer"'.html_safe unless link[:type] == :email %>
+              class="member-icon"
+              title="<%= label %>"
+              aria-label="<%= @member.name %> — <%= label %>"
+            >
+              <%= render "application/link_icon", type: link[:type] %>
+            </a>
+          <% end %>
+        </div>
+      <% end %>
+
+      <a
+        href="<%= root_path(anchor: 'people') %>"
+        class="fade-in person-close-btn"
+        style="animation-delay: .34s"
+      >
+        Close
+      </a>
+
+    </div>
+
+  </main>
+</div>
+
+<% content_for :scripts do %>
+<script>
+document.addEventListener("keydown", function (event) {
+  if (event.key === "Escape") {
+    window.location.href = "<%= root_path(anchor: 'people') %>";
+  }
+});
+</script>
+<% end %>

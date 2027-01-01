@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title><%= content_for(:title) || "Pai & Co — Building Small, Useful Things" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#10091d">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Pai & Co">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <link rel="icon" type="image/png" href="<%= asset_path('logo.png') %>">
+    <link rel="apple-touch-icon" href="<%= asset_path('logo.png') %>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+
+    <script>
+    (function () {
+      if (
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+        "IntersectionObserver" in window
+      ) {
+        document.documentElement.classList.add("reveal-ready");
+      }
+    })();
+    </script>
+  </head>
+
+  <body>
+    <div class="page-loader" id="pageLoader" aria-hidden="true">
+      <div class="loader-inner">
+        <div class="loader-icon">
+          <span class="loader-glow"></span>
+          <span class="loader-ring"></span>
+        </div>
+        <p class="loader-text">Loading…</p>
+      </div>
+    </div>
+
+    <%= yield %>
+
+    <script>
+    (function () {
+      var pageLoader = document.getElementById("pageLoader");
+
+      function hidePageLoader() {
+        if (!pageLoader) return;
+        pageLoader.classList.add("hidden");
+        setTimeout(function () {
+          pageLoader.remove();
+        }, 550);
+      }
+
+      if (document.readyState === "complete") {
+        hidePageLoader();
+      } else {
+        window.addEventListener("load", hidePageLoader);
+      }
+    })();
+    </script>
+
+    <%= yield :scripts %>
+  </body>
+</html>
