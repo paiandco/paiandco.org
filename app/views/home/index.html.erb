@@ -1,0 +1,720 @@
+<!-- STICKY HEADER (appears after hero) -->
+
+<header id="siteHeader" class="site-header">
+
+  <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+
+    <a href="/" class="flex items-center gap-3 min-w-0">
+
+      <%= image_tag "logo.png", alt: "Pai & Co logo", class: "logo w-9 h-9 object-contain flex-none" %>
+
+      <span class="min-w-0">
+
+        <span class="block font-bold leading-tight">
+          Pai & Co
+        </span>
+
+        <span class="block text-[10px] text-gray-400 leading-tight truncate">
+          building small, useful things.
+        </span>
+
+      </span>
+
+    </a>
+
+    <nav class="flex items-center gap-4 sm:gap-7 text-xs sm:text-sm text-gray-300" aria-label="Primary">
+
+      <a href="#about" class="hover:text-white transition">About</a>
+
+      <a href="#people" class="hover:text-white transition">People</a>
+
+      <a href="#projects" class="hover:text-white transition">Projects</a>
+
+      <a
+        href="https://github.com/paiandco"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Pai & Co on GitHub"
+        class="text-gray-300 hover:text-white transition"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          class="w-5 h-5 fill-current"
+          aria-hidden="true"
+        >
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.475 2 2 6.588 2 12.253c0 4.537 2.862 8.369 6.838 9.727.5.09.687-.218.687-.487 0-.243-.013-1.05-.013-1.91C7 20.059 6.35 18.957 6.15 18.38c-.113-.295-.6-1.205-1.025-1.448-.35-.192-.85-.667-.013-.68.788-.012 1.35.744 1.538 1.051.9 1.551 2.338 1.116 2.912.846.088-.666.35-1.115.638-1.371-2.225-.256-4.55-1.14-4.55-5.062 0-1.115.387-2.038 1.025-2.756-.1-.256-.45-1.307.1-2.717 0 0 .837-.269 2.75 1.051.8-.23 1.65-.346 2.5-.346.85 0 1.7.115 2.5.346 1.912-1.333 2.75-1.05 2.75-1.05.55 1.409.2 2.46.1 2.716.637.718 1.025 1.628 1.025 2.756 0 3.934-2.337 4.806-4.562 5.062.362.32.675.936.675 1.897 0 1.371-.013 2.473-.013 2.82 0 .268.188.589.688.486a10.039 10.039 0 0 0 4.932-3.74A10.447 10.447 0 0 0 22 12.253C22 6.588 17.525 2 12 2Z"/>
+        </svg>
+      </a>
+
+    </nav>
+
+  </div>
+
+</header>
+
+
+<!-- HEADER / HERO -->
+
+<header class="hero min-h-screen flex flex-col items-center justify-center text-center px-6 py-24">
+
+  <%= image_tag "logo.png", alt: "Pai & Co logo", class: "logo drop-in-sm w-20 h-20 md:w-28 md:h-28 object-contain mb-8" %>
+
+  <h1 class="brand-title drop-in-sm" style="animation-delay: .08s">
+    Pai & Co
+  </h1>
+
+  <p class="fade-in text-xl md:text-3xl text-purple-200 mt-7 font-medium tracking-tight" style="animation-delay: .18s">
+    building small, useful things.
+  </p>
+
+  <a
+    href="#about"
+    class="hero-cta fade-in mt-12 inline-flex items-center gap-1.5 text-sm text-purple-300 hover:text-white transition"
+    style="animation-delay: .3s"
+  >
+    GET TO KNOW US
+    <svg
+      class="nudge-down h-4 w-4"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M8 3v10M4 9l4 4 4-4" />
+    </svg>
+  </a>
+
+</header>
+
+
+<!-- FAMILY INTRODUCTION -->
+
+<main>
+
+<section id="about" class="max-w-5xl mx-auto px-6 py-24">
+
+  <div class="max-w-2xl" data-reveal="left">
+
+    <h2 class="text-4xl md:text-6xl font-bold">
+      We're a small family.
+      <span class="purple">Building fun things.</span>
+    </h2>
+
+    <p class="text-gray-400 text-base md:text-lg leading-8 mt-8">
+      We're a small team making tiny projects
+      that we hope make your day a little better.
+
+      Our goal is simple: build small things,
+      ship them fast, and have fun doing it.
+    </p>
+
+  </div>
+
+
+  <div id="people" class="mt-24">
+
+    <div class="flex justify-between items-end mb-9" data-reveal="up">
+
+      <div>
+        <h3 class="text-3xl md:text-4xl font-bold">
+          Meet the family.
+        </h3>
+      </div>
+
+    </div>
+
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" data-reveal="pop" style="--reveal-delay: 100ms">
+      <% @members.each do |member| %>
+        <div class="member glass rounded-2xl px-5 py-4 text-center w-full">
+          <%= link_to person_path(member), class: "member-profile" do %>
+            <h4 class="text-xl font-bold"><%= member.name %></h4>
+          <% end %>
+
+          <% if member.links.any? %>
+            <div class="member-links flex flex-wrap items-center justify-center gap-2 mt-3">
+              <% member.links.each do |link| %>
+                <% label = link[:type].to_s.capitalize %>
+                <% label = "GitHub" if link[:type] == :github %>
+                <% label = "LinkedIn" if link[:type] == :linkedin %>
+                <% label = "YouTube" if link[:type] == :youtube %>
+                <% label = "Website" if link[:type] == :website %>
+                <% label = "Email" if link[:type] == :email %>
+                <% label = "X" if link[:type] == :x %>
+                <% href = link[:type] == :email && !link[:url].start_with?("mailto:") ? "mailto:#{link[:url]}" : link[:url] %>
+                <a
+                  class="member-icon"
+                  href="<%= href %>"
+                  title="<%= label %>"
+                  aria-label="<%= member.name %> — <%= label %>"
+                  <%= 'target="_blank" rel="noopener noreferrer"'.html_safe unless link[:type] == :email %>
+                >
+                  <%= render "application/link_icon", type: link[:type] %>
+                </a>
+              <% end %>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+
+    <p class="text-center text-gray-500 text-sm mt-8" data-reveal="blur" style="--reveal-delay: 180ms">
+      And everybody in our family..
+    </p>
+
+  </div>
+
+</section>
+
+
+<!-- PROJECTS -->
+
+<section id="projects"
+         class="border-y border-white/10 bg-white/[.02]">
+
+  <div class="max-w-5xl mx-auto px-6 py-24">
+
+    <p class="text-xs tracking-[.25em] uppercase text-purple-400 mb-5" data-reveal="up">
+      Our loved AI agent
+    </p>
+
+    <h2 class="text-4xl md:text-6xl font-bold" data-reveal="up" style="--reveal-delay: 80ms">
+      Auri is the<br>
+      <span class="purple">AI agent we made and love.</span>
+    </h2>
+
+    <% @projects.each do |project| %>
+      <div class="glass rounded-2xl p-7 md:p-9 mt-12" data-reveal="tilt" style="--reveal-delay: 160ms">
+
+        <div>
+          <span class="text-xs text-purple-300 tracking-widest uppercase">
+            <%= project.label.presence || "Project" %>
+          </span>
+        </div>
+
+        <h3 class="text-4xl font-bold mt-7"><%= project.name %></h3>
+
+        <p class="text-gray-400 leading-7 mt-4 max-w-lg">
+          <%= project.description %>
+        </p>
+
+        <% if project.url.present? %>
+          <a
+            href="<%= project.url %>"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 mt-8 text-purple-300 text-sm hover:text-white"
+          >
+            View on GitHub
+            <svg
+              class="arrow-up-right h-3.5 w-3.5"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M6 5h5v5M11 5 5 11" />
+            </svg>
+          </a>
+        <% end %>
+
+      </div>
+    <% end %>
+
+  </div>
+
+</section>
+
+<!-- WHAT ARE WE DOING NOW -->
+
+<section class="now-section border-y border-white/10 bg-white/[.02]">
+
+  <div class="now-sticky">
+
+    <div class="now-heading" id="nowHeading">
+
+      <p class="text-xs tracking-[.25em] uppercase text-purple-400 mb-5" data-reveal="up">
+        What are we doing now?
+      </p>
+
+      <h2 class="text-2xl md:text-4xl font-bold leading-snug" data-reveal="up" style="--reveal-delay: 80ms">
+        Scroll the laptop<br>
+        <span class="purple">until it fills the screen<br>to find out</span>
+      </h2>
+
+      <button type="button" class="skip-laptop" data-reveal="up" style="--reveal-delay: 160ms">
+        Click to miss the laptop
+      </button>
+
+    </div>
+
+    <div class="laptop-scene">
+
+      <div class="laptop-glow" id="laptopGlow"></div>
+
+      <div class="laptop" id="nowLaptop" aria-hidden="true">
+
+        <div class="laptop-screen" id="laptopScreen">
+
+          <div class="nvim">
+
+            <div class="editor-titlebar">
+              <span class="terminal-dot"></span>
+              <span class="terminal-dot"></span>
+              <span class="terminal-dot"></span>
+              <span class="editor-title">nvim — hello.py</span>
+            </div>
+
+            <div class="nvim-buffer">
+              <div class="nvim-line">
+                <span class="nvim-gutter">1</span><span id="typedCode"></span><span class="terminal-cursor" id="codeCursor"></span>
+              </div>
+              <div class="nvim-line"><span class="nvim-gutter">2</span><span class="nvim-tilde">~</span></div>
+              <div class="nvim-line"><span class="nvim-gutter">3</span><span class="nvim-tilde">~</span></div>
+              <div class="nvim-line"><span class="nvim-gutter">4</span><span class="nvim-tilde">~</span></div>
+            </div>
+
+            <div class="nvim-statusline">
+              <span class="nvim-mode" id="nvimMode">INSERT</span>
+              <span class="nvim-file">hello.py</span>
+              <span class="nvim-meta">utf-8 · python</span>
+            </div>
+
+            <div class="nvim-output">
+              <div class="nvim-cmd" id="nvimCmd"><span id="cmdText">:!uv run hello.py</span><span class="terminal-cursor" id="cmdCursor"></span></div>
+              <div class="terminal-output" id="codeOutput">Hello World</div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="laptop-base"></div>
+
+      </div>
+
+    </div>
+
+    <div class="now-person" id="nowPerson">
+      <div class="person-avatar" aria-hidden="true">🧑</div>
+      <div class="person-bubble">Yay! I know to code in Python</div>
+    </div>
+
+    <button type="button" class="scroll-up" id="scrollUp" aria-label="Scroll up">
+      <svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 12L12 4L20 12" />
+      </svg>
+      <svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 12L12 4L20 12" />
+      </svg>
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- CLOSING -->
+
+<section class="closing max-w-5xl mx-auto px-6 py-32 text-center">
+
+  <%= image_tag "logo.png", alt: "Pai & Co", class: "logo w-16 h-16 object-contain mx-auto mb-8", data: { reveal: "zoom" } %>
+
+  <h2 class="text-4xl md:text-6xl font-bold" data-reveal="up" style="--reveal-delay: 80ms">
+    There's more
+    <span class="purple">to build.</span>
+  </h2>
+
+  <a
+    href="https://github.com/paiandco"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="inline-flex items-center gap-2 mt-9 px-7 py-4 bg-purple-600 hover:bg-purple-500 rounded-full text-sm font-semibold transition"
+    data-reveal="pop"
+    style="--reveal-delay: 160ms"
+  >
+    Find us on GitHub
+    <svg
+      class="arrow-up-right h-4 w-4"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M6 5h5v5M11 5 5 11" />
+    </svg>
+  </a>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="border-t border-white/10 py-8 px-6">
+
+  <div class="max-w-5xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-5">
+
+    <div class="flex items-center gap-3">
+
+      <%= image_tag "logo.png", alt: "", class: "logo w-8 h-8 object-contain" %>
+
+      <span class="font-bold">Pai & Co</span>
+
+    </div>
+
+    <p class="text-xs text-gray-500">
+      Building small, useful things. Together.
+    </p>
+
+    <p class="text-xs text-gray-600">
+      © <span id="year"></span> Pai & Co
+    </p>
+
+  </div>
+
+</footer>
+
+<div id="scrollProgress" class="scroll-progress" aria-hidden="true"><span id="scrollProgressNumber" class="scroll-progress-number" data-value="1">1</span><span>%</span></div>
+
+<% content_for :scripts do %>
+<script>
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+// Show the sticky header when the hero is no longer visible.
+
+const siteHeader = document.getElementById("siteHeader");
+const heroSection = document.querySelector(".hero");
+
+function showHeader(show) {
+  if (siteHeader) siteHeader.classList.toggle("visible", show);
+}
+
+if (siteHeader && heroSection && "IntersectionObserver" in window) {
+  const headerObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      showHeader(!entry.isIntersecting);
+    });
+  }, { threshold: 0 });
+
+  headerObserver.observe(heroSection);
+} else if (siteHeader) {
+  const updateHeader = () => showHeader(window.scrollY > window.innerHeight * 0.85);
+  window.addEventListener("scroll", updateHeader, { passive: true });
+  updateHeader();
+}
+
+// Keep header visible when using in-page nav links.
+if (siteHeader) {
+  siteHeader.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener("click", (e) => {
+      const target = document.querySelector(link.getAttribute("href"));
+      if (!target) return;
+      e.preventDefault();
+      showHeader(true);
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      history.pushState(null, "", link.getAttribute("href"));
+    });
+  });
+}
+
+const scrollProgress = document.getElementById("scrollProgress");
+const scrollProgressNumber = document.getElementById("scrollProgressNumber");
+const scrollProgressReduceMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+);
+let scrollProgressReady = false;
+let scrollRollToken = 0;
+let scrollRollTimer = null;
+
+function setScrollProgressValue(el, label, animate) {
+  if (el.dataset.value === label) return;
+
+  const previous = el.dataset.value || el.textContent.trim();
+  el.dataset.value = label;
+  const token = ++scrollRollToken;
+  clearTimeout(scrollRollTimer);
+
+  if (!animate) {
+    el.textContent = label;
+    return;
+  }
+
+  const oldDigits = previous.split("");
+  const newDigits = label.split("");
+  const offset = newDigits.length - oldDigits.length;
+
+  el.textContent = "";
+
+  newDigits.forEach((digit, index) => {
+    const oldDigit = index - offset >= 0 ? oldDigits[index - offset] : "";
+    const cell = document.createElement("span");
+    cell.className = "digit-cell";
+
+    if (oldDigit === digit && oldDigit !== "") {
+      cell.textContent = digit;
+    } else {
+      if (oldDigit) {
+        const oldSpan = document.createElement("span");
+        oldSpan.className = "digit-old";
+        oldSpan.textContent = oldDigit;
+        cell.append(oldSpan);
+      }
+
+      const newSpan = document.createElement("span");
+      newSpan.className = "digit-new";
+      newSpan.textContent = digit;
+      cell.append(newSpan);
+    }
+
+    el.append(cell);
+  });
+
+  scrollRollTimer = setTimeout(() => {
+    if (token !== scrollRollToken) return;
+    el.textContent = label;
+  }, 300);
+}
+
+function updateScrollProgress() {
+  if (!scrollProgress || !scrollProgressNumber) return;
+
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+  const percent = Math.round(progress * 100);
+  const label = String(Math.min(100, Math.max(1, percent)));
+
+  setScrollProgressValue(
+    scrollProgressNumber,
+    label,
+    scrollProgressReady && !scrollProgressReduceMotion.matches
+  );
+
+  scrollProgressReady = true;
+}
+
+window.addEventListener("scroll", updateScrollProgress, { passive: true });
+window.addEventListener("resize", updateScrollProgress);
+updateScrollProgress();
+
+function setupReveal() {
+  const revealEls = document.querySelectorAll("[data-reveal]");
+
+  if (
+    !document.documentElement.classList.contains("reveal-ready") ||
+    !("IntersectionObserver" in window)
+  ) {
+    revealEls.forEach(el => el.classList.add("is-visible"));
+    return;
+  }
+
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+
+  revealEls.forEach(el => revealObserver.observe(el));
+}
+
+// Slide the footer up from the bottom when it enters view.
+
+const siteFooter = document.querySelector("footer");
+
+if (siteFooter) {
+  if ("IntersectionObserver" in window) {
+    const footerObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          siteFooter.classList.add("in-bottom");
+          footerObserver.disconnect();
+        }
+      });
+    }, { threshold: 0.1 });
+
+    footerObserver.observe(siteFooter);
+  } else {
+    siteFooter.classList.add("in-bottom");
+  }
+}
+
+// Scroll-driven laptop animation.
+
+const nowSection = document.querySelector(".now-section");
+const nowHeading = document.getElementById("nowHeading");
+const nowLaptop = document.getElementById("nowLaptop");
+const laptopScreen = document.getElementById("laptopScreen");
+const laptopGlow = document.getElementById("laptopGlow");
+const typedCode = document.getElementById("typedCode");
+const nvimMode = document.getElementById("nvimMode");
+const nvimCmd = document.getElementById("nvimCmd");
+const cmdText = document.getElementById("cmdText");
+const cmdCursor = document.getElementById("cmdCursor");
+const codeCursor = document.getElementById("codeCursor");
+const codeOutput = document.getElementById("codeOutput");
+const nowPerson = document.getElementById("nowPerson");
+
+const codeToType = 'print("Hello World")';
+const commandToType = ":!uv run hello.py";
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const clamp01 = value => Math.min(1, Math.max(0, value));
+const easeInOut = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+const lerp = (from, to, t) => from + (to - from) * t;
+
+function updateNow() {
+  if (!nowSection) return;
+
+  if (reducedMotion) {
+    typedCode.textContent = codeToType;
+    nvimMode.textContent = "NORMAL";
+    cmdText.textContent = commandToType;
+    cmdCursor.style.display = "none";
+    nvimCmd.classList.add("show");
+    codeCursor.style.display = "none";
+    codeOutput.classList.add("show");
+    nowPerson.classList.add("show");
+    nowLaptop.style.transform = "none";
+    laptopScreen.style.transform = "none";
+    laptopGlow.style.opacity = ".7";
+    nowHeading.style.transform = "none";
+    nowHeading.style.opacity = "1";
+    return;
+  }
+
+  const rect = nowSection.getBoundingClientRect();
+  const total = nowSection.offsetHeight - window.innerHeight;
+  const progress = clamp01(-rect.top / total);
+
+  // Apple-style pinned laptop sequence: the lid opens, the laptop rises
+  // and turns to face you, then grows to fill the screen. Only then does
+  // the editor type, run, and celebrate.
+  const open = easeInOut(clamp01(progress / 0.18));
+  const reveal = easeInOut(clamp01((progress - 0.04) / 0.24));
+  const zoom = easeInOut(clamp01((progress - 0.28) / 0.34));
+
+  const headingFade = 1 - clamp01((progress - 0.18) / 0.2);
+  nowHeading.style.opacity = String(headingFade);
+  nowHeading.style.transform = `translateY(${(1 - headingFade) * -24}px)`;
+
+  laptopScreen.style.transform =
+    `rotateX(${lerp(-88, 0, open)}deg)`;
+
+  const baseWidth = nowLaptop.offsetWidth || 1;
+  const baseHeight = nowLaptop.offsetHeight || 1;
+  const fullScale = Math.max(
+    1,
+    Math.min(
+      (window.innerWidth * 0.96) / baseWidth,
+      (window.innerHeight * 0.92) / baseHeight
+    )
+  );
+
+  const translateY = lerp(140, 0, reveal);
+  const scale =
+    lerp(0.55, 1, reveal) * lerp(1, fullScale, zoom);
+  const rotateX = lerp(38, 0, reveal);
+  const rotateY = lerp(-32, 0, reveal);
+  const rotateZ = lerp(-4, 0, reveal);
+
+  nowLaptop.style.transform =
+    `translateY(${translateY}px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) rotateZ(${rotateZ}deg) scale(${scale})`;
+  nowLaptop.style.opacity = lerp(0.25, 1, reveal);
+  laptopGlow.style.opacity = String(lerp(0, 0.9, open) * lerp(1, 1.15, zoom));
+  laptopGlow.style.transform =
+    `translate(-50%, -50%) scale(${lerp(0.7, 1.15, open) * lerp(1, 1.2, zoom)})`;
+
+  const typeProgress = clamp01((progress - 0.56) / 0.21);
+  const chars = Math.round(typeProgress * codeToType.length);
+
+  typedCode.textContent = codeToType.slice(0, chars);
+  nvimMode.textContent = chars < codeToType.length ? "INSERT" : "NORMAL";
+  codeCursor.style.display = chars < codeToType.length ? "inline-block" : "none";
+
+  // Once the code is written, type the Ex command into the command line,
+  // then show its output and the celebration.
+  const cmdProgress = clamp01((progress - 0.8) / 0.1);
+  const cmdChars = Math.round(cmdProgress * commandToType.length);
+
+  cmdText.textContent = commandToType.slice(0, cmdChars);
+  nvimCmd.classList.toggle("show", progress > 0.79);
+  cmdCursor.style.display =
+    progress > 0.79 && cmdChars < commandToType.length ? "inline-block" : "none";
+
+  codeOutput.classList.toggle("show", progress > 0.915);
+  nowPerson.classList.toggle("show", progress > 0.94);
+}
+
+let nowTicking = false;
+
+window.addEventListener("scroll", () => {
+  if (nowTicking) return;
+
+  nowTicking = true;
+  requestAnimationFrame(() => {
+    updateNow();
+    nowTicking = false;
+  });
+}, { passive: true });
+
+window.addEventListener("resize", updateNow);
+
+document.querySelector(".skip-laptop").addEventListener("click", event => {
+  const closing = document.querySelector(".closing");
+  if (closing) {
+    closing.scrollIntoView({
+      behavior: reducedMotion ? "auto" : "smooth",
+      block: "start"
+    });
+  }
+});
+
+document.getElementById("scrollUp").addEventListener("click", () => {
+  const projects = document.getElementById("projects");
+  if (projects) {
+    projects.scrollIntoView({
+      behavior: reducedMotion ? "auto" : "smooth",
+      block: "start"
+    });
+  }
+});
+
+setupReveal();
+updateNow();
+
+</script>
+
+<script>
+(function () {
+  var pageLoader = document.getElementById("pageLoader");
+
+  function hidePageLoader() {
+    if (!pageLoader) return;
+    pageLoader.classList.add("hidden");
+    setTimeout(function () {
+      pageLoader.remove();
+    }, 550);
+  }
+
+  if (document.readyState === "complete") {
+    hidePageLoader();
+  } else {
+    window.addEventListener("load", hidePageLoader);
+  }
+})();
+</script>
+<% end %>
